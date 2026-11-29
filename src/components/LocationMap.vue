@@ -26,6 +26,7 @@ const sectionContent = {
 
 <template>
   <section
+    id="location"
     class="section bg-page"
     :aria-labelledby="`${sectionContent.id}-title`"
   >

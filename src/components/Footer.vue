@@ -76,7 +76,7 @@ const footerContent = {
           </ul>
         </nav>
 
-        <div>
+        <div id="contacts">
           <h2 class="text-sm font-semibold text-white">
             {{ footerContent.contactTitle }}
           </h2>

@@ -17,8 +17,31 @@ body,
   min-height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   @apply overflow-x-hidden bg-page text-ink antialiased;
+  position: static !important;
+  top: 0 !important;
+}
+
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+iframe.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
 }
 
 .container {

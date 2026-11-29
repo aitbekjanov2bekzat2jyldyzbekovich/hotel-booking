@@ -1,0 +1,609 @@
+<script setup>
+import { computed, onMounted, ref } from "vue";
+import { RouterLink } from "vue-router";
+import standardRoomImage from "../assets/room-standard.webp";
+import deluxeRoomImage from "../assets/room-deluxe.webp";
+import familyRoomImage from "../assets/room-family.webp";
+import { useCurrency } from "../composables/useCurrency.js";
+import { getDataStore } from "../getDataStore.js";
+import { showAppMessage } from "../utils/appMessage.js";
+
+const { formatPrice } = useCurrency();
+const rooms = ref([]);
+const isLoading = ref(true);
+const loadError = ref("");
+const filtersOpen = ref(false);
+const selectedGuestCount = ref(0);
+const selectedTypes = ref([]);
+const selectedAmenities = ref([]);
+const selectedMealPlan = ref("");
+const onlyAvailable = ref(false);
+const sortBy = ref("popular");
+const priceRange = ref({ min: 3000, max: 15000 });
+
+const fallbackImages = {
+  standard: standardRoomImage,
+  deluxe: deluxeRoomImage,
+  family: familyRoomImage,
+};
+
+const typeLabels = {
+  standard: "Стандарт",
+  deluxe: "Делюкс",
+  family: "Семейный",
+};
+
+const mealPlanLabels = {
+  roomOnly: "Только проживание",
+  breakfast: "Завтрак включен",
+  allInclusive: "Все включено",
+};
+
+const priceBounds = computed(() => {
+  const prices = rooms.value.map((room) => room.price);
+  return {
+    min: Math.min(3000, ...prices),
+    max: Math.max(15000, ...prices),
+  };
+});
+
+const roomTypeOptions = computed(() => {
+  const counts = new Map();
+  rooms.value.forEach((room) => {
+    counts.set(room.type, (counts.get(room.type) || 0) + 1);
+  });
+
+  return [...counts].map(([value, count]) => ({
+    value,
+    count,
+    label: typeLabels[value] || value,
+  }));
+});
+
+const amenityOptions = computed(() =>
+  [...new Set(rooms.value.flatMap((room) => room.amenities))].sort((a, b) =>
+    a.localeCompare(b, "ru"),
+  ),
+);
+
+const mealPlanOptions = computed(() =>
+  [...new Set(rooms.value.map((room) => room.mealPlan).filter(Boolean))].sort(),
+);
+
+const filteredRooms = computed(() => {
+  const result = rooms.value.filter((room) => {
+    if (room.price < priceRange.value.min || room.price > priceRange.value.max) {
+      return false;
+    }
+
+    if (selectedGuestCount.value && room.maxGuests < selectedGuestCount.value) {
+      return false;
+    }
+
+    if (selectedTypes.value.length && !selectedTypes.value.includes(room.type)) {
+      return false;
+    }
+
+    if (
+      selectedAmenities.value.some(
+        (amenity) => !room.amenities.includes(amenity),
+      )
+    ) {
+      return false;
+    }
+
+    if (selectedMealPlan.value && room.mealPlan !== selectedMealPlan.value) {
+      return false;
+    }
+
+    return !onlyAvailable.value || room.isAvailable;
+  });
+
+  if (sortBy.value === "price") {
+    return result.sort((a, b) => a.price - b.price);
+  }
+
+  if (sortBy.value === "rating") {
+    return result.sort((a, b) => b.rating - a.rating);
+  }
+
+  return result.sort(
+    (a, b) =>
+      Number(Boolean(b.isPopular)) -
+        Number(Boolean(a.isPopular)) ||
+      b.rating - a.rating,
+  );
+});
+
+function formatKgs(value) {
+  return `${new Intl.NumberFormat("ru-RU", {
+    maximumFractionDigits: 0,
+  }).format(value)} KGS`;
+}
+
+function normalizeRoom(id, data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error(`Данные номера "${id}" имеют неверный формат.`);
+  }
+
+  const price = Number(data.price);
+  const maxGuests = Number(data.maxGuests);
+  const amenities = Array.isArray(data.amenities)
+    ? data.amenities
+    : data.amenities && typeof data.amenities === "object"
+      ? Object.values(data.amenities)
+      : null;
+
+  if (
+    typeof data.title !== "string" ||
+    !data.title.trim() ||
+    !Number.isFinite(price) ||
+    !Number.isFinite(maxGuests) ||
+    typeof data.area !== "string" ||
+    typeof data.guests !== "string" ||
+    typeof data.bed !== "string" ||
+    !amenities ||
+    !amenities.every((amenity) => typeof amenity === "string")
+  ) {
+    throw new Error(`Данные номера "${id}" заполнены некорректно.`);
+  }
+
+  const type = typeof data.type === "string" ? data.type : id.split("-")[0];
+  const availableRooms = Number(data.availableRooms);
+  const isAvailable =
+    data.available !== false &&
+    (data.availableRooms === undefined || availableRooms > 0);
+  const image =
+    typeof data.image === "string" && data.image.trim()
+      ? data.image.trim()
+      : fallbackImages[type] || standardRoomImage;
+
+  return {
+    ...data,
+    id,
+    type,
+    price,
+    maxGuests,
+    amenities,
+    image,
+    imageAlt: data.imageAlt || data.title,
+    isAvailable,
+    rating: Number.isFinite(Number(data.rating)) ? Number(data.rating) : 0,
+  };
+}
+
+async function loadRooms() {
+  try {
+    const data = await getDataStore("app/rooms");
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("Список номеров в Firebase имеет неверный формат.");
+    }
+
+    const entries = Object.entries(data);
+    if (entries.length === 0) {
+      throw new Error("В Firebase пока нет номеров.");
+    }
+
+    rooms.value = entries.map(([id, room]) => normalizeRoom(id, room));
+    priceRange.value = { ...priceBounds.value };
+  } catch (error) {
+    loadError.value = error.message;
+    showAppMessage(error.message, "error");
+  } finally {
+    isLoading.value = false;
+  }
+}
+
+function resetFilters() {
+  priceRange.value = { ...priceBounds.value };
+  selectedGuestCount.value = 0;
+  selectedTypes.value = [];
+  selectedAmenities.value = [];
+  selectedMealPlan.value = "";
+  onlyAvailable.value = false;
+  sortBy.value = "popular";
+}
+
+onMounted(loadRooms);
+</script>
+
+<template>
+  <main class="min-h-screen bg-slate-50">
+    <div class="container max-w-7xl py-5 sm:py-7">
+      <nav class="mb-4 text-xs text-slate-500" aria-label="Хлебные крошки">
+        <RouterLink to="/" class="transition-colors hover:text-brand">
+          Главная
+        </RouterLink>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="font-medium text-ink">Номера</span>
+      </nav>
+
+      <header class="mb-5">
+        <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-brand">
+          Intourist · Нарын
+        </p>
+        <h1 class="font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Каталог номеров
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+          Выберите подходящий номер для комфортного отдыха в горах.
+        </p>
+      </header>
+
+      <button
+        type="button"
+        class="mb-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-ink shadow-sm lg:hidden"
+        :aria-expanded="filtersOpen"
+        aria-controls="room-filters"
+        @click="filtersOpen = !filtersOpen"
+      >
+        <svg
+          class="h-4 w-4 text-brand"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" d="M4 6h16M7 12h10m-7 6h4" />
+        </svg>
+        {{ filtersOpen ? "Скрыть фильтры" : "Фильтры" }}
+        <span class="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-brand">
+          {{ filteredRooms.length }}
+        </span>
+      </button>
+
+      <div class="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:gap-6">
+        <aside
+          id="room-filters"
+          data-aos="fade-right"
+          class="h-fit rounded-xl border border-slate-100 bg-white p-4 shadow-sm lg:sticky lg:top-4"
+          :class="filtersOpen ? 'block' : 'hidden lg:block'"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-serif text-lg font-bold text-ink">Фильтры</h2>
+            <button
+              type="button"
+              class="text-xs font-medium text-brand underline underline-offset-2 hover:text-blue-800"
+              @click="resetFilters"
+            >
+              Сбросить
+            </button>
+          </div>
+
+          <fieldset class="mt-5 border-b border-slate-100 pb-4">
+            <legend class="mb-3 text-sm font-semibold text-ink">
+              Цена за ночь
+            </legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-xs text-muted">
+                От
+                <input
+                  v-model.number="priceRange.min"
+                  class="mt-1 min-h-10 w-full rounded-lg border border-slate-200 px-2 text-sm text-ink focus:border-brand focus:outline-none"
+                  type="number"
+                  :min="priceBounds.min"
+                  :max="priceRange.max"
+                  step="500"
+                  aria-label="Минимальная цена в KGS"
+                />
+              </label>
+              <label class="text-xs text-muted">
+                До
+                <input
+                  v-model.number="priceRange.max"
+                  class="mt-1 min-h-10 w-full rounded-lg border border-slate-200 px-2 text-sm text-ink focus:border-brand focus:outline-none"
+                  type="number"
+                  :min="priceRange.min"
+                  :max="priceBounds.max"
+                  step="500"
+                  aria-label="Максимальная цена в KGS"
+                />
+              </label>
+            </div>
+            <p class="mt-2 text-[11px] text-muted">
+              {{ formatKgs(priceRange.min) }} — {{ formatKgs(priceRange.max) }}
+            </p>
+          </fieldset>
+
+          <fieldset class="border-b border-slate-100 py-4">
+            <legend class="mb-3 text-sm font-semibold text-ink">
+              Количество гостей
+            </legend>
+            <div class="flex flex-wrap gap-2">
+              <button
+                v-for="option in [
+                  { label: 'Любое', value: 0 },
+                  { label: '1 гость', value: 1 },
+                  { label: '2 гостя', value: 2 },
+                  { label: '3–4 гостя', value: 3 },
+                  { label: 'Семья 4+', value: 4 },
+                ]"
+                :key="option.value"
+                type="button"
+                class="min-h-9 rounded-full px-3 text-xs font-medium transition-colors"
+                :class="
+                  selectedGuestCount === option.value
+                    ? 'bg-brand text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-blue-50'
+                "
+                :aria-pressed="selectedGuestCount === option.value"
+                @click="selectedGuestCount = option.value"
+              >
+                {{ option.label }}
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="border-b border-slate-100 py-4">
+            <legend class="mb-3 text-sm font-semibold text-ink">
+              Тип номера
+            </legend>
+            <div class="space-y-2.5">
+              <label
+                v-for="option in roomTypeOptions"
+                :key="option.value"
+                class="flex cursor-pointer items-center gap-2 text-sm text-slate-700"
+              >
+                <input
+                  v-model="selectedTypes"
+                  class="h-4 w-4 accent-brand"
+                  type="checkbox"
+                  :value="option.value"
+                />
+                <span class="flex-1">{{ option.label }}</span>
+                <span class="text-xs text-muted">{{ option.count }}</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="border-b border-slate-100 py-4">
+            <legend class="mb-3 text-sm font-semibold text-ink">
+              Удобства номера
+            </legend>
+            <div class="max-h-56 space-y-2.5 overflow-y-auto pr-1">
+              <label
+                v-for="amenity in amenityOptions"
+                :key="amenity"
+                class="flex cursor-pointer items-start gap-2 text-sm text-slate-700"
+              >
+                <input
+                  v-model="selectedAmenities"
+                  class="mt-0.5 h-4 w-4 shrink-0 accent-brand"
+                  type="checkbox"
+                  :value="amenity"
+                />
+                <span>{{ amenity }}</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="border-b border-slate-100 py-4">
+            <legend class="mb-3 text-sm font-semibold text-ink">Питание</legend>
+            <div class="space-y-2.5">
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                <input
+                  v-model="selectedMealPlan"
+                  class="h-4 w-4 accent-brand"
+                  type="radio"
+                  value=""
+                />
+                Все варианты
+              </label>
+              <label
+                v-for="mealPlan in mealPlanOptions"
+                :key="mealPlan"
+                class="flex cursor-pointer items-center gap-2 text-sm text-slate-700"
+              >
+                <input
+                  v-model="selectedMealPlan"
+                  class="h-4 w-4 accent-brand"
+                  type="radio"
+                  :value="mealPlan"
+                />
+                {{ mealPlanLabels[mealPlan] || mealPlan }}
+              </label>
+              <p v-if="!mealPlanOptions.length" class="text-xs leading-5 text-muted">
+                В данных номеров варианты питания пока не указаны.
+              </p>
+            </div>
+          </fieldset>
+
+          <label class="flex cursor-pointer items-start gap-2 pt-4 text-sm text-slate-700">
+            <input
+              v-model="onlyAvailable"
+              class="mt-0.5 h-4 w-4 accent-brand"
+              type="checkbox"
+            />
+            <span>Только доступные номера</span>
+          </label>
+        </aside>
+
+        <section class="min-w-0" aria-labelledby="room-results-heading">
+          <div
+            class="mb-4 flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5"
+          >
+            <div>
+              <h2
+                id="room-results-heading"
+                class="font-serif text-lg font-bold text-ink sm:text-xl"
+              >
+                Доступные номера
+              </h2>
+              <p class="mt-1 text-xs text-muted">
+                Найдено {{ filteredRooms.length }} из {{ rooms.length }} номеров
+              </p>
+            </div>
+
+            <div
+              class="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Сортировка номеров"
+            >
+              <span class="mr-1 text-xs text-muted">Сортировка:</span>
+              <button
+                v-for="option in [
+                  { label: 'Популярные', value: 'popular' },
+                  { label: 'Сначала дешевле', value: 'price' },
+                  { label: 'По рейтингу', value: 'rating' },
+                ]"
+                :key="option.value"
+                type="button"
+                class="min-h-9 rounded-lg px-3 text-xs font-medium transition-colors"
+                :class="
+                  sortBy === option.value
+                    ? 'bg-blue-50 text-brand ring-1 ring-blue-100'
+                    : 'text-slate-600 hover:bg-slate-100'
+                "
+                :aria-pressed="sortBy === option.value"
+                @click="sortBy = option.value"
+              >
+                {{ option.label }}
+              </button>
+            </div>
+          </div>
+
+          <div
+            v-if="isLoading"
+            class="rounded-xl border border-slate-100 bg-white p-10 text-center text-sm text-muted"
+            role="status"
+          >
+            Загружаем номера из Firebase...
+          </div>
+          <div
+            v-else-if="loadError"
+            class="rounded-xl border border-red-100 bg-white p-8 text-center text-sm text-red-700"
+            role="alert"
+          >
+            {{ loadError }}
+          </div>
+          <div
+            v-else-if="!filteredRooms.length"
+            class="rounded-xl border border-slate-100 bg-white p-10 text-center"
+          >
+            <h3 class="font-semibold text-ink">Номера не найдены</h3>
+            <p class="mt-2 text-sm text-muted">
+              Измените условия фильтрации или сбросьте фильтры.
+            </p>
+            <button
+              type="button"
+              class="mt-4 text-sm font-semibold text-brand underline underline-offset-4"
+              @click="resetFilters"
+            >
+              Сбросить фильтры
+            </button>
+          </div>
+
+          <div v-else class="space-y-4">
+            <article
+              v-for="room in filteredRooms"
+              :key="room.id"
+              data-aos="zoom-in"
+              class="grid overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-shadow hover:shadow-md sm:grid-cols-[minmax(210px,0.42fr)_minmax(0,0.58fr)]"
+            >
+              <div class="relative min-h-56 bg-slate-200 sm:min-h-[280px]">
+                <img
+                  class="absolute inset-0 h-full w-full object-cover"
+                  :src="room.image"
+                  :alt="room.imageAlt"
+                  loading="lazy"
+                />
+                <span
+                  v-if="room.isPopular"
+                  class="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm"
+                >
+                  Популярный выбор
+                </span>
+                <span
+                  v-if="room.building"
+                  class="absolute bottom-3 left-3 rounded-md bg-white/90 px-2.5 py-1 text-[10px] font-medium text-slate-700 shadow-sm"
+                >
+                  {{ room.building }}
+                </span>
+              </div>
+
+              <div class="flex min-w-0 flex-col p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wide text-brand">
+                    {{ typeLabels[room.type] || room.type }}
+                  </span>
+                  <span
+                    class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-brand"
+                  >
+                    <span aria-hidden="true">✓</span>
+                    {{
+                      room.isAvailable
+                        ? room.availableRooms > 1
+                          ? `Доступно ${room.availableRooms} номера`
+                          : "Доступен для бронирования"
+                        : "Нет свободных номеров"
+                    }}
+                  </span>
+                </div>
+
+                <h3 class="mt-2 font-serif text-lg font-bold leading-snug text-ink sm:text-xl">
+                  {{ room.title }}
+                </h3>
+                <p v-if="room.view" class="mt-1 text-xs text-muted">
+                  Панорамный вид: {{ room.view }}
+                </p>
+                <p class="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
+                  {{ room.description }}
+                </p>
+
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  <li
+                    v-for="spec in [
+                      room.guests,
+                      room.bed,
+                      room.area,
+                      room.terraceAreaM2 ? `Терраса ${room.terraceAreaM2} м²` : '',
+                    ].filter(Boolean)"
+                    :key="spec"
+                    class="rounded-md bg-slate-100 px-2.5 py-1.5 text-[11px] font-medium text-slate-700"
+                  >
+                    {{ spec }}
+                  </li>
+                </ul>
+
+                <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-2">
+                  <li
+                    v-for="amenity in room.amenities.slice(0, 6)"
+                    :key="amenity"
+                    class="text-[11px] text-slate-600"
+                  >
+                    <span class="mr-1 text-brand" aria-hidden="true">✓</span>
+                    {{ amenity }}
+                  </li>
+                </ul>
+
+                <div
+                  class="mt-auto flex flex-col gap-4 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between"
+                >
+                  <div>
+                    <p v-if="room.rating" class="mb-1 text-xs text-amber-700">
+                      ★ {{ room.rating.toFixed(2) }}
+                      <span v-if="room.reviewsCount" class="text-muted">
+                        ({{ room.reviewsCount }} отзывов)
+                      </span>
+                    </p>
+                    <p class="room-price">
+                      {{ formatPrice(room.price) }}
+                      <span class="text-xs font-normal text-muted">/ ночь</span>
+                    </p>
+                  </div>
+                  <RouterLink
+                    to="/#booking"
+                    class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+                  >
+                    Выбрать номер
+                  </RouterLink>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</template>

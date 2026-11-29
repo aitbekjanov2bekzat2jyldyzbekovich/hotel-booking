@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from "vue-router";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
@@ -6,6 +7,9 @@ import "swiper/css/pagination";
 import standardRoomImage from "../assets/room-standard.webp";
 import deluxeRoomImage from "../assets/room-deluxe.webp";
 import familyRoomImage from "../assets/room-family.webp";
+import { useCurrency } from "../composables/useCurrency.js";
+
+const { formatPrice } = useCurrency();
 
 const sectionContent = {
   id: "rooms",
@@ -13,7 +17,7 @@ const sectionContent = {
   title: "Популярные номера для бронирования",
   description:
     "Оборудованы ортопедическими матрасами, климат-контролем и панорамным остеклением.",
-  allRooms: "Все 24 номера",
+  allRooms: "Все номера",
   rooms: [
     {
       id: "standard",
@@ -25,7 +29,7 @@ const sectionContent = {
       area: "28 м²",
       bed: "1 Double",
       amenities: ["Wi-Fi", "Кондиционер", "Тропический душ"],
-      price: "4 200",
+      price: 4200,
     },
     {
       id: "deluxe",
@@ -37,7 +41,7 @@ const sectionContent = {
       area: "38 м²",
       bed: "King-size",
       amenities: ["Терраса-балкон", "Ванна с панорамой", "Кофемашина"],
-      price: "6 500",
+      price: 6500,
     },
     {
       id: "family",
@@ -49,7 +53,7 @@ const sectionContent = {
       area: "52 м²",
       bed: "2 спальни",
       amenities: ["Мини-кухня", "Просторная терраса", "Smart TV"],
-      price: "8 900",
+      price: 8900,
     },
   ],
 };
@@ -80,10 +84,10 @@ const swiperBreakpoints = {
           </h2>
           <p class="rooms-description">{{ sectionContent.description }}</p>
         </div>
-        <a class="rooms-all-link" href="#booking">
+        <RouterLink class="rooms-all-link" to="/rooms">
           {{ sectionContent.allRooms }}
           <span aria-hidden="true">↗</span>
-        </a>
+        </RouterLink>
       </div>
 
       <Swiper
@@ -141,7 +145,7 @@ const swiperBreakpoints = {
                 <div>
                   <span class="room-price-caption">Стоимость за 1 ночь</span>
                   <p class="room-price">
-                    {{ room.price }} <span>KGS</span>
+                    {{ formatPrice(room.price) }}
                   </p>
                 </div>
                 <a class="room-book-link" href="#booking">

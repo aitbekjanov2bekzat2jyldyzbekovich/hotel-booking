@@ -1,17 +1,37 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "./views/HomeView.vue";
 import Login from "./views/Login.vue";
+import RoomsCatalog from "./views/RoomsCatalog.vue";
 import UserProfile from "./views/UserProfile.vue";
 import { useAuthStore } from "./authStore/index.js";
 import { showAppMessage } from "./utils/appMessage.js";
 
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+
+    if (to.hash) return { el: to.hash, behavior };
+    if (to.path !== from.path || from.hash) {
+      return { top: 0, behavior };
+    }
+
+    return { top: 0 };
+  },
   routes: [
     {
       path: "/",
       name: "home",
       component: HomeView,
+    },
+    {
+      path: "/rooms",
+      name: "rooms",
+      component: RoomsCatalog,
     },
     {
       path: "/login",

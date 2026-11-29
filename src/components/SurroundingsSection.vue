@@ -38,7 +38,11 @@ const sectionContent = {
 </script>
 
 <template>
-  <section class="section bg-page" :aria-labelledby="`${sectionContent.id}-title`">
+  <section
+    id="about"
+    class="section bg-page"
+    :aria-labelledby="`${sectionContent.id}-title`"
+  >
     <div class="container">
       <div class="mb-7 grid gap-4 sm:mb-8 md:grid-cols-2 md:items-end md:gap-8">
         <div>

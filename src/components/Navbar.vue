@@ -1,14 +1,27 @@
 <script setup>
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useAuthStore } from "../authStore/index.js";
 import { showAppMessage } from "../utils/appMessage.js";
+import { getDataStore } from "../getDataStore.js";
+import { useCurrency } from "../composables/useCurrency.js";
 
 const route = useRoute();
 const authStore = useAuthStore();
+const { currency, currencies, usdToKgsRate, loadExchangeRate, setCurrency } =
+  useCurrency();
 const menuOpen = ref(false);
+const isMobileViewport = ref(false);
+const isScrolling = ref(false);
+const hasHomeScrollHeader = computed(
+  () => route.path === "/" && !isMobileViewport.value,
+);
 const activeLanguage = ref("РУ");
-const activeCurrency = ref("KGS");
+const googleLanguageCodes = {
+  РУ: "ru",
+  КЫР: "ky",
+  ENG: "en",
+};
 const loginPath = "/login";
 const isVerifiedUser = computed(
   () => Boolean(authStore.user) && authStore.emailVerified,
@@ -30,38 +43,166 @@ const logo = {
   description: "KYRGYZSTAN NARYN",
 };
 const tel = ref({
-  number: "+996312900000",
-  formatted: "+996 (312) 90-00-00",
+  number: "000000000",
+  formatted: "000 000 000",
 });
-const currencies = ["KGS", "USD"];
 const navigation = [
-  { label: "Главная", hash: "" },
-  { label: "Номера", hash: "#rooms" },
-  { label: "О гостинице", hash: "#about" },
-  { label: "Локация", hash: "#location" },
-  { label: "Контакты", hash: "#contacts" },
+  { label: "Главная", to: { path: "/" }, path: "/", hash: "" },
+  { label: "Номера", to: { name: "rooms" }, path: "/rooms", hash: "" },
+  {
+    label: "О гостинице",
+    to: { path: "/", hash: "#about" },
+    path: "/",
+    hash: "#about",
+  },
+  {
+    label: "Локация",
+    to: { path: "/", hash: "#location" },
+    path: "/",
+    hash: "#location",
+  },
+  {
+    label: "Контакты",
+    to: { path: "/", hash: "#contacts" },
+    path: "/",
+    hash: "#contacts",
+  },
 ];
+let translateBannerObserver;
+let scrollResumeTimeout;
+
+function hideGoogleTranslateBanner() {
+  document
+    .querySelectorAll(".goog-te-banner-frame, iframe.skiptranslate")
+    .forEach((banner) => {
+      banner.style.setProperty("display", "none", "important");
+      banner.style.setProperty("visibility", "hidden", "important");
+    });
+
+  document.body.style.setProperty("position", "static", "important");
+  document.body.style.setProperty("top", "0px", "important");
+}
 
 function isActive(item) {
-  return route.path === "/" && route.hash === item.hash;
+  return route.path === item.path && route.hash === item.hash;
 }
 
 function closeMenu() {
   menuOpen.value = false;
 }
 
+function scrollToTopIfHome() {
+  if (route.path === "/" && !route.hash) {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+    window.scrollTo({ top: 0, behavior });
+  }
+}
+
+function handleNavigationClick(item) {
+  closeMenu();
+
+  if (item.path === "/" && item.hash === "") scrollToTopIfHome();
+}
+
+function selectedLang(newLang) {
+  setTimeout(() => {
+    const select = document.querySelector(".goog-te-combo");
+
+    if (!select) {
+      showAppMessage(
+        "Переводчик Google ещё не загрузился. Попробуйте позже.",
+        "error",
+      );
+      return;
+    }
+
+    select.value = newLang;
+    select.dispatchEvent(new Event("change"));
+  }, 500);
+}
+
+function selectLanguage(language) {
+  activeLanguage.value = language;
+  selectedLang(googleLanguageCodes[language]);
+}
+
+function updateViewport() {
+  isMobileViewport.value = window.matchMedia("(max-width: 767px)").matches;
+  isScrolling.value = false;
+  window.clearTimeout(scrollResumeTimeout);
+}
+
+function handleWindowScroll() {
+  if (!hasHomeScrollHeader.value) return;
+
+  isScrolling.value = true;
+  window.clearTimeout(scrollResumeTimeout);
+  scrollResumeTimeout = window.setTimeout(() => {
+    isScrolling.value = false;
+  }, 250);
+}
+
 watch(() => route.fullPath, closeMenu);
+watch(
+  () => route.path,
+  () => {
+    isScrolling.value = false;
+    window.clearTimeout(scrollResumeTimeout);
+  },
+);
 
 onMounted(() => {
+  updateViewport();
+  window.addEventListener("resize", updateViewport);
+  window.addEventListener("scroll", handleWindowScroll, { passive: true });
+
+  hideGoogleTranslateBanner();
+  translateBannerObserver = new MutationObserver(hideGoogleTranslateBanner);
+  translateBannerObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+
+  loadExchangeRate().catch((error) => {
+    showAppMessage(error.message, "error");
+  });
+
   authStore.initializeAuth().catch((error) => {
     showAppMessage(error.message, "error");
   });
+
+  getDataStore()
+    .then((phoneNumber) => {
+      tel.value = {
+        number: phoneNumber.replace(/[^\d+]/g, ""),
+        formatted: phoneNumber,
+      };
+    })
+    .catch((error) => {
+      showAppMessage(error.message, "error");
+    });
+});
+
+onBeforeUnmount(() => {
+  translateBannerObserver?.disconnect();
+  window.removeEventListener("resize", updateViewport);
+  window.removeEventListener("scroll", handleWindowScroll);
+  window.clearTimeout(scrollResumeTimeout);
 });
 </script>
 
 <template>
   <header
-    class="relative z-30 border-b border-slate-100 bg-white"
+    class="z-30 border-b border-slate-100 bg-white transition-transform duration-300 ease-in-out"
+    :class="[
+      hasHomeScrollHeader ? 'sticky top-0' : 'relative',
+      hasHomeScrollHeader && isScrolling
+        ? '-translate-y-full'
+        : 'translate-y-0',
+    ]"
     @keydown.esc="closeMenu"
   >
     <div
@@ -71,7 +212,7 @@ onMounted(() => {
         to="/"
         class="flex shrink-0 flex-col leading-none"
         aria-label="HotelBooking — главная"
-        @click="closeMenu"
+        @click="scrollToTopIfHome"
       >
         <span
           class="text-[18px] font-bold tracking-tight text-brand sm:text-xl"
@@ -90,12 +231,13 @@ onMounted(() => {
         <RouterLink
           v-for="item in navigation"
           :key="item.label"
-          :to="{ path: '/', hash: item.hash }"
+          :to="item.to"
           class="whitespace-nowrap py-2 text-[13px] font-medium transition-colors"
           :class="
             isActive(item) ? 'text-brand' : 'text-slate-600 hover:text-brand'
           "
           :aria-current="isActive(item) ? 'page' : undefined"
+          @click="handleNavigationClick(item)"
         >
           {{ item.label }}
         </RouterLink>
@@ -114,7 +256,7 @@ onMounted(() => {
                 : 'text-muted hover:text-ink'
             "
             :aria-pressed="activeLanguage === language"
-            @click="activeLanguage = language"
+            @click="selectLanguage(language)"
           >
             {{ language }}
           </button>
@@ -124,26 +266,28 @@ onMounted(() => {
 
         <div class="flex items-center gap-0.5" role="group" aria-label="Валюта">
           <button
-            v-for="currency in currencies"
-            :key="currency"
+            v-for="currencyOption in currencies"
+            :key="currencyOption"
             type="button"
-            class="rounded-md px-1.5 py-1 text-[10px] font-semibold transition-colors"
+            class="rounded-md px-1.5 py-1 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             :class="
-              activeCurrency === currency
+              currency === currencyOption
                 ? 'bg-page text-brand'
                 : 'text-muted hover:text-ink'
             "
-            :aria-pressed="activeCurrency === currency"
-            @click="activeCurrency = currency"
+            :aria-pressed="currency === currencyOption"
+            :disabled="currencyOption === 'USD' && !usdToKgsRate"
+            @click="setCurrency(currencyOption)"
           >
-            {{ currency }}
+            {{ currencyOption }}
           </button>
         </div>
 
         <a
+          v-if="tel"
           :href="`tel:${tel.number}`"
           class="flex items-center gap-2 whitespace-nowrap text-[12px] font-semibold text-ink transition-colors hover:text-brand"
-          aria-label="Позвонить в гостиницу: +996 (312) 90-00-00"
+          :aria-label="`Позвонить в гостиницу: ${tel.formatted}`"
         >
           <svg
             class="h-4 w-4 text-brand"
@@ -234,7 +378,7 @@ onMounted(() => {
           <RouterLink
             v-for="item in navigation"
             :key="item.label"
-            :to="{ path: '/', hash: item.hash }"
+            :to="item.to"
             class="min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors sm:min-h-12"
             :class="
               isActive(item)
@@ -242,7 +386,7 @@ onMounted(() => {
                 : 'text-slate-600 hover:bg-page hover:text-brand'
             "
             :aria-current="isActive(item) ? 'page' : undefined"
-            @click="closeMenu"
+            @click="handleNavigationClick(item)"
           >
             {{ item.label }}
           </RouterLink>
@@ -267,7 +411,7 @@ onMounted(() => {
                   : 'text-muted hover:text-ink'
               "
               :aria-pressed="activeLanguage === language"
-              @click="activeLanguage = language"
+              @click="selectLanguage(language)"
             >
               {{ language }}
             </button>
@@ -279,19 +423,20 @@ onMounted(() => {
             aria-label="Валюта"
           >
             <button
-              v-for="currency in currencies"
-              :key="currency"
+              v-for="currencyOption in currencies"
+              :key="currencyOption"
               type="button"
-              class="min-h-10 rounded-md px-2 py-1.5 text-xs font-semibold transition-colors sm:px-2.5"
+              class="min-h-10 rounded-md px-2 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 sm:px-2.5"
               :class="
-                activeCurrency === currency
+                currency === currencyOption
                   ? 'bg-page text-brand'
                   : 'text-muted hover:text-ink'
               "
-              :aria-pressed="activeCurrency === currency"
-              @click="activeCurrency = currency"
+              :aria-pressed="currency === currencyOption"
+              :disabled="currencyOption === 'USD' && !usdToKgsRate"
+              @click="setCurrency(currencyOption)"
             >
-              {{ currency }}
+              {{ currencyOption }}
             </button>
           </div>
         </div>
@@ -300,6 +445,7 @@ onMounted(() => {
           class="mobile-menu-item flex flex-col gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between sm:pt-4"
         >
           <a
+            v-if="tel"
             :href="`tel:${tel.number}`"
             class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink hover:text-brand"
           >
