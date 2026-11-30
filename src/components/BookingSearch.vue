@@ -101,7 +101,10 @@ function submitSearch() {
       class="container relative z-20 -mt-12 pb-8 sm:-mt-16 sm:pb-10 lg:-mt-24"
       :aria-label="content.sectionLabel"
     >
-      <div class="card overflow-hidden p-3 !shadow-[0_14px_18px_-8px_rgba(15,23,42,0.25)] sm:p-4 md:p-5">
+      <div
+        data-aos="zoom-in"
+        class="card overflow-hidden p-3 !shadow-[0_14px_18px_-8px_rgba(15,23,42,0.25)] sm:p-4 md:p-5"
+      >
         <form
           class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end lg:gap-3"
           @submit.prevent="submitSearch"

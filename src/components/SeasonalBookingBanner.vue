@@ -1,4 +1,11 @@
 <script setup>
+import { onMounted, ref } from "vue";
+import { getContactPhone } from "../utils/contactPhone.js";
+import { showAppMessage } from "../utils/appMessage.js";
+
+const whatsappHref = ref("");
+const isLoadingWhatsapp = ref(true);
+
 const bannerData = {
   id: "seasonal-booking",
   eyebrow: "Сезонное бронирование открыто",
@@ -9,7 +16,6 @@ const bannerData = {
     {
       id: "whatsapp",
       label: "Написать в WhatsApp",
-      href: "https://wa.me/?text=Здравствуйте%2C%20хочу%20узнать%20о%20раннем%20бронировании%20в%20Нарыне",
       target: "_blank",
       rel: "noopener noreferrer",
     },
@@ -20,6 +26,20 @@ const bannerData = {
     },
   ],
 };
+
+async function loadWhatsappLink() {
+  try {
+    const { whatsappNumber } = await getContactPhone();
+    const message = "Здравствуйте, хочу узнать о раннем бронировании в Нарыне";
+    whatsappHref.value = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  } catch (error) {
+    showAppMessage(error.message, "error");
+  } finally {
+    isLoadingWhatsapp.value = false;
+  }
+}
+
+onMounted(loadWhatsappLink);
 </script>
 
 <template>
@@ -27,6 +47,7 @@ const bannerData = {
     <div class="container">
       <div
         class="relative isolate overflow-hidden rounded-xl bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 px-5 py-6 sm:px-7 sm:py-8 lg:px-10"
+        data-aos="zoom-in"
       >
         <div
           class="pointer-events-none absolute inset-y-3 left-[23%] hidden border-l border-dotted border-blue-300/30 sm:block"
@@ -63,13 +84,23 @@ const bannerData = {
               :key="action.id"
               class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm"
               :class="
-                action.id === 'whatsapp'
-                  ? 'bg-white text-blue-950 hover:bg-blue-50 focus-visible:outline-white'
-                  : 'bg-blue-600 text-white hover:bg-blue-500 focus-visible:outline-blue-200'
+                [
+                  action.id === 'whatsapp'
+                    ? 'bg-white text-blue-950 hover:bg-blue-50 focus-visible:outline-white'
+                    : 'bg-blue-600 text-white hover:bg-blue-500 focus-visible:outline-blue-200',
+                  action.id === 'whatsapp' && !whatsappHref
+                    ? 'pointer-events-none opacity-60'
+                    : '',
+                ]
               "
-              :href="action.href"
+              :href="
+                action.id === 'whatsapp'
+                  ? whatsappHref || undefined
+                  : action.href
+              "
               :target="action.target"
               :rel="action.rel"
+              :aria-disabled="action.id === 'whatsapp' && !whatsappHref"
             >
               <svg
                 v-if="action.id === 'whatsapp'"
@@ -98,7 +129,11 @@ const bannerData = {
               >
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
-              {{ action.label }}
+              {{
+                action.id === "whatsapp" && isLoadingWhatsapp
+                  ? "Подключаем WhatsApp..."
+                  : action.label
+              }}
             </a>
           </div>
         </div>

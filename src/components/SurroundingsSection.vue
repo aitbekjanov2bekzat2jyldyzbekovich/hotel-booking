@@ -45,7 +45,7 @@ const sectionContent = {
   >
     <div class="container">
       <div class="mb-7 grid gap-4 sm:mb-8 md:grid-cols-2 md:items-end md:gap-8">
-        <div>
+        <div data-aos="fade-right">
           <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
             {{ sectionContent.eyebrow }}
           </p>
@@ -57,15 +57,20 @@ const sectionContent = {
           </h2>
         </div>
 
-        <p class="mt-3 max-w-lg text-xs leading-5 text-muted sm:text-sm sm:leading-6 md:mt-0 md:justify-self-end">
+        <p
+          data-aos="fade-left"
+          class="mt-3 max-w-lg text-xs leading-5 text-muted sm:text-sm sm:leading-6 md:mt-0 md:justify-self-end"
+        >
           {{ sectionContent.description }}
         </p>
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <article
-          v-for="card in sectionContent.cards"
+          v-for="(card, index) in sectionContent.cards"
           :key="card.id"
+          data-aos="zoom-in"
+          :data-aos-delay="index * 100"
           class="card flex min-h-[260px] flex-col rounded-xl p-5 transition-shadow hover:shadow-md sm:p-6"
         >
           <span class="icon-box mb-4 h-10 w-10 rounded-lg">

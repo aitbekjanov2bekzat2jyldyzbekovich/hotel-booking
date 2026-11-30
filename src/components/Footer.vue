@@ -1,4 +1,23 @@
 <script setup>
+import { onMounted, ref } from "vue";
+import { getContactPhone } from "../utils/contactPhone.js";
+import { showAppMessage } from "../utils/appMessage.js";
+
+const contactPhone = ref(null);
+const isLoadingPhone = ref(true);
+
+async function loadContactPhone() {
+  try {
+    contactPhone.value = await getContactPhone();
+  } catch (error) {
+    showAppMessage(error.message, "error");
+  } finally {
+    isLoadingPhone.value = false;
+  }
+}
+
+onMounted(loadContactPhone);
+
 const footerContent = {
   brand: "Intourist",
   brandSubtitle: "KYRGYZSTAN NARYN",
@@ -14,8 +33,6 @@ const footerContent = {
     { label: "Расположение", href: "#location-map-title" },
   ],
   contactTitle: "Контакты",
-  phoneLabel: "+996 (312) 90-00-00",
-  phoneHref: "tel:+996312900000",
   address: "Нарын, Кыргызстан",
   bookingTitle: "Планируйте отдых",
   bookingDescription:
@@ -81,7 +98,8 @@ const footerContent = {
             {{ footerContent.contactTitle }}
           </h2>
           <a
-            :href="footerContent.phoneHref"
+            v-if="contactPhone"
+            :href="contactPhone.telHref"
             class="mt-4 inline-flex min-h-10 items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white"
           >
             <svg
@@ -96,8 +114,11 @@ const footerContent = {
             >
               <path d="M7 3h3l2 5-2 1.5a14 14 0 0 0 4.5 4.5L16 12l5 2v3c0 2-1.5 3.5-3.5 3.5C10 20.5 3.5 14 3.5 6.5 3.5 4.5 5 3 7 3Z" />
             </svg>
-            {{ footerContent.phoneLabel }}
+            {{ contactPhone.display }}
           </a>
+          <p v-else class="mt-4 text-sm text-slate-300" role="status">
+            {{ isLoadingPhone ? "Загрузка телефона..." : "Телефон недоступен" }}
+          </p>
           <p class="mt-2 flex items-center gap-2 text-sm text-slate-300">
             <svg
               class="h-4 w-4 shrink-0 text-blue-300"

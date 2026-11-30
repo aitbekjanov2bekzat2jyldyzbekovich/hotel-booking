@@ -33,6 +33,7 @@ const sectionContent = {
     <div class="container">
       <div
         class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+        data-aos="fade-right"
       >
         <div>
           <p class="rooms-eyebrow">{{ sectionContent.eyebrow }}</p>
@@ -47,7 +48,7 @@ const sectionContent = {
           </p>
         </div>
 
-        <span class="badge w-fit shrink-0">
+        <span class="badge w-fit shrink-0" data-aos="fade-left">
           <svg
             class="h-3.5 w-3.5"
             viewBox="0 0 16 16"
@@ -65,7 +66,10 @@ const sectionContent = {
         </span>
       </div>
 
-      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div
+        class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+        data-aos="zoom-in"
+      >
         <iframe
           class="block h-64 w-full border-0 sm:h-80 lg:h-[420px]"
           :src="sectionContent.mapUrl"

@@ -1,31 +1,89 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
-import { RouterLink } from "vue-router";
-import standardRoomImage from "../assets/room-standard.webp";
-import deluxeRoomImage from "../assets/room-deluxe.webp";
-import familyRoomImage from "../assets/room-family.webp";
+import { RouterLink, useRoute } from "vue-router";
+import AOS from "aos";
 import { useCurrency } from "../composables/useCurrency.js";
 import { getDataStore } from "../getDataStore.js";
 import { showAppMessage } from "../utils/appMessage.js";
 
 const { formatPrice } = useCurrency();
+const route = useRoute();
+const enableDesktopFilterAnimation = window
+  .matchMedia("(min-width: 64rem)")
+  .matches;
 const rooms = ref([]);
 const isLoading = ref(true);
 const loadError = ref("");
 const filtersOpen = ref(false);
-const selectedGuestCount = ref(0);
-const selectedTypes = ref([]);
+const filterTouchStart = ref(null);
+const roomTypeBySearchCategory = new Map([
+  ["standard", "standard"],
+  ["luxury", "deluxe"],
+  ["villa", "family"],
+]);
+
+function getQueryString(value) {
+  return typeof value === "string" ? value : "";
+}
+
+function getGuestCountPerRoom(value) {
+  const match = getQueryString(value).match(/^(\d+)-(\d+)-(\d+)$/);
+  if (!match) return 0;
+
+  const adults = Number(match[1]);
+  const children = Number(match[2]);
+  const roomCount = Number(match[3]);
+  if (
+    !Number.isInteger(adults) ||
+    !Number.isInteger(children) ||
+    !Number.isInteger(roomCount) ||
+    roomCount < 1 ||
+    adults + children < 1
+  ) {
+    return 0;
+  }
+
+  return Math.ceil((adults + children) / roomCount);
+}
+
+function isValidDateInput(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return (
+    Number.isFinite(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
+}
+
+function formatSearchDate(value) {
+  const [year, month, day] = value.split("-");
+  return `${day}.${month}.${year}`;
+}
+
+const searchDateRange = computed(() => {
+  const checkIn = getQueryString(route.query.checkIn);
+  const checkOut = getQueryString(route.query.checkOut);
+  if (
+    !isValidDateInput(checkIn) ||
+    !isValidDateInput(checkOut) ||
+    checkOut <= checkIn
+  ) {
+    return "";
+  }
+
+  return `${formatSearchDate(checkIn)} — ${formatSearchDate(checkOut)}`;
+});
+
+const selectedGuestCount = ref(getGuestCountPerRoom(route.query.guests));
+const initialRoomType = roomTypeBySearchCategory.get(
+  getQueryString(route.query.category),
+);
+const selectedTypes = ref(initialRoomType ? [initialRoomType] : []);
 const selectedAmenities = ref([]);
 const selectedMealPlan = ref("");
-const onlyAvailable = ref(false);
+const onlyAvailable = ref(Boolean(searchDateRange.value));
 const sortBy = ref("popular");
 const priceRange = ref({ min: 3000, max: 15000 });
-
-const fallbackImages = {
-  standard: standardRoomImage,
-  deluxe: deluxeRoomImage,
-  family: familyRoomImage,
-};
 
 const typeLabels = {
   standard: "Стандарт",
@@ -156,7 +214,7 @@ function normalizeRoom(id, data) {
   const image =
     typeof data.image === "string" && data.image.trim()
       ? data.image.trim()
-      : fallbackImages[type] || standardRoomImage;
+      : "";
 
   return {
     ...data,
@@ -204,7 +262,27 @@ function resetFilters() {
   sortBy.value = "popular";
 }
 
-onMounted(loadRooms);
+function startFilterTouch(event) {
+  const touch = event.changedTouches[0];
+  filterTouchStart.value = { x: touch.clientX, y: touch.clientY };
+}
+
+function endFilterTouch(event) {
+  if (!filterTouchStart.value) return;
+
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - filterTouchStart.value.x;
+  const deltaY = touch.clientY - filterTouchStart.value.y;
+  if (deltaX < -60 && Math.abs(deltaX) > Math.abs(deltaY)) {
+    filtersOpen.value = false;
+  }
+  filterTouchStart.value = null;
+}
+
+onMounted(() => {
+  AOS.refreshHard();
+  loadRooms();
+});
 </script>
 
 <template>
@@ -254,23 +332,55 @@ onMounted(loadRooms);
       </button>
 
       <div class="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:gap-6">
+        <div
+          class="pointer-events-none invisible fixed inset-0 z-40 bg-slate-950/40 opacity-0 transition-opacity duration-300 ease-out motion-reduce:transition-none lg:hidden"
+          :class="filtersOpen ? 'pointer-events-auto visible opacity-100' : ''"
+          aria-hidden="true"
+          @click="filtersOpen = false"
+        ></div>
         <aside
           id="room-filters"
-          data-aos="fade-right"
-          class="h-fit rounded-xl border border-slate-100 bg-white p-4 shadow-sm lg:sticky lg:top-4"
-          :class="filtersOpen ? 'block' : 'hidden lg:block'"
+          class="fixed inset-y-0 left-0 z-50 flex h-dvh w-[min(90vw,360px)] touch-pan-y flex-col overflow-hidden border-r border-slate-100 bg-white p-4 shadow-xl transition-all duration-300 ease-out motion-reduce:transition-none lg:sticky lg:inset-x-auto lg:inset-y-auto lg:top-4 lg:bottom-auto lg:left-auto lg:z-auto lg:flex lg:h-fit lg:max-h-[calc(100vh-2rem)] lg:w-auto lg:rounded-xl lg:border lg:p-4 lg:shadow-sm lg:visible lg:translate-x-0 lg:opacity-100"
+          :class="
+            filtersOpen
+              ? 'visible translate-x-0 opacity-100'
+              : 'invisible -translate-x-full opacity-0'
+          "
+          :data-aos="enableDesktopFilterAnimation ? 'fade-right' : undefined"
+          @touchstart.passive="startFilterTouch"
+          @touchend.passive="endFilterTouch"
         >
           <div class="flex items-center justify-between gap-2">
             <h2 class="font-serif text-lg font-bold text-ink">Фильтры</h2>
-            <button
-              type="button"
-              class="text-xs font-medium text-brand underline underline-offset-2 hover:text-blue-800"
-              @click="resetFilters"
-            >
-              Сбросить
-            </button>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                class="text-xs font-medium text-brand underline underline-offset-2 hover:text-blue-800"
+                @click="resetFilters"
+              >
+                Сбросить
+              </button>
+              <button
+                type="button"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 lg:hidden"
+                aria-label="Закрыть фильтры"
+                @click="filtersOpen = false"
+              >
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
+          <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-y-auto lg:pr-1">
           <fieldset class="mt-5 border-b border-slate-100 pb-4">
             <legend class="mb-3 text-sm font-semibold text-ink">
               Цена за ночь
@@ -417,6 +527,17 @@ onMounted(loadRooms);
             />
             <span>Только доступные номера</span>
           </label>
+          </div>
+
+          <div class="border-t border-slate-100 bg-white pt-3 lg:hidden">
+            <button
+              type="button"
+              class="min-h-11 w-full rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+              @click="filtersOpen = false"
+            >
+              Применить
+            </button>
+          </div>
         </aside>
 
         <section class="min-w-0" aria-labelledby="room-results-heading">
@@ -432,6 +553,9 @@ onMounted(loadRooms);
               </h2>
               <p class="mt-1 text-xs text-muted">
                 Найдено {{ filteredRooms.length }} из {{ rooms.length }} номеров
+              </p>
+              <p v-if="searchDateRange" class="mt-1 text-xs text-muted">
+                Даты проживания: {{ searchDateRange }}
               </p>
             </div>
 
@@ -503,11 +627,18 @@ onMounted(loadRooms);
             >
               <div class="relative min-h-56 bg-slate-200 sm:min-h-[280px]">
                 <img
+                  v-if="room.image"
                   class="absolute inset-0 h-full w-full object-cover"
                   :src="room.image"
                   :alt="room.imageAlt"
                   loading="lazy"
                 />
+                <span
+                  v-else
+                  class="absolute inset-0 flex items-center justify-center text-sm text-slate-500"
+                >
+                  Фото номера не загружено
+                </span>
                 <span
                   v-if="room.isPopular"
                   class="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm"

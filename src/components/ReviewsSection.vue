@@ -66,7 +66,7 @@ const sectionContent = {
   >
     <div class="container">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)] lg:gap-10">
-        <div class="flex flex-col">
+        <div class="flex flex-col" data-aos="fade-right">
           <p class="rooms-eyebrow">{{ sectionContent.eyebrow }}</p>
           <h2
             :id="`${sectionContent.id}-title`"
@@ -124,8 +124,10 @@ const sectionContent = {
 
         <div class="grid gap-3 sm:grid-cols-2 sm:gap-4">
           <article
-            v-for="review in sectionContent.reviews"
+            v-for="(review, index) in sectionContent.reviews"
             :key="review.id"
+            data-aos="zoom-in"
+            :data-aos-delay="index * 100"
             class="flex min-w-0 flex-col rounded-xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5"
           >
             <div class="flex items-center justify-between gap-3">
