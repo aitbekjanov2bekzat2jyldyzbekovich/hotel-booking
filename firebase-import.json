@@ -1,0 +1,1256 @@
+{
+  "app": {
+    "tell": "+996 555 555 555"
+  },
+  "rooms": {
+    "r1": {
+      "id": "r1",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard"
+    },
+    "r2": {
+      "id": "r2",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 2,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r3": {
+      "id": "r3",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": " https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": " https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": " https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": " https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family"
+    },
+    "r4": {
+      "id": "r4",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r5": {
+      "id": "r5",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r6": {
+      "id": "r6",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": ""
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r7": {
+      "id": "r7",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r8": {
+      "id": "r8",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r9": {
+      "id": "r9",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r10": {
+      "id": "r10",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r11": {
+      "id": "r11",
+      "title": "Стандартный двухместный номер с видом на горы",
+      "description": "Светлый уютный номер с панорамными окнами и видом на горы. Подходит для пар и индивидуальных путешественников.",
+      "building": "Корпус A · 2 этаж",
+      "guests": "2 гостя",
+      "maxGuests": 2,
+      "area": "26 м²",
+      "areaM2": 26,
+      "bed": "1 двуспальная кровать",
+      "view": "На горы",
+      "price": 4200,
+      "currency": "KGS",
+      "available": true,
+      "rating": 4.92,
+      "reviewsCount": 114,
+      "imageAlt": "Стандартный номер с видом на горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Бесплатный Wi-Fi",
+        "Кондиционер",
+        "Душевая кабина",
+        "Сейф",
+        "Электроника"
+      ],
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "standard",
+      "availableRooms": 1
+    },
+    "r12": {
+      "id": "r12",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r13": {
+      "id": "r13",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r14": {
+      "id": "r14",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r15": {
+      "id": "r15",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r16": {
+      "id": "r16",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r17": {
+      "id": "r17",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r18": {
+      "id": "r18",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200 "
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r19": {
+      "id": "r19",
+      "title": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "description": "Просторный номер с панорамными окнами, собственной террасой и видом на озеро и горы.",
+      "building": "Корпус B · 4 этаж",
+      "guests": "До 3 гостей",
+      "maxGuests": 3,
+      "area": "40 м²",
+      "areaM2": 40,
+      "bed": "1 кровать King-size",
+      "view": "На озеро и горы",
+      "terraceAreaM2": 8,
+      "price": 6800,
+      "currency": "KGS",
+      "available": true,
+      "availableRooms": 1,
+      "rating": 4.96,
+      "imageAlt": "Делюкс с панорамной террасой и видом на озеро и горы",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Панорамная терраса",
+        "Вид на озеро и горы",
+        "King-size кровать",
+        "Smart TV",
+        "Кофемашина",
+        "Высокоскоростной Wi-Fi"
+      ],
+      "amenitiesByCategory": {
+        "bedroomAndComfort": [
+          "Ортопедический матрас",
+          "Шторы blackout",
+          "Гипоаллергенное постельное белье"
+        ],
+        "technologyAndConnectivity": [
+          "Smart TV 4K",
+          "Высокоскоростной Wi-Fi",
+          "Кофемашина",
+          "Bluetooth-колонка"
+        ],
+        "bathroom": [
+          "Эко-косметика",
+          "Банные халаты",
+          "Фен",
+          "Теплый пол"
+        ],
+        "foodAndDrinks": [
+          "Питьевая горная вода с ежедневным пополнением",
+          "Чайная станция с травами Тянь-Шаня"
+        ]
+      },
+      "policies": {
+        "checkIn": "14:00",
+        "checkOut": "12:00",
+        "smoking": "Курение в номере запрещено. Разрешено только на открытой террасе.",
+        "pets": "Проживание с небольшими питомцами допускается по предварительному согласованию.",
+        "quietHours": "23:00–08:00",
+        "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
+      },
+      "type": "deluxe"
+    },
+    "r20": {
+      "id": "r20",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r21": {
+      "id": "r21",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r22": {
+      "id": "r22",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r23": {
+      "id": "r23",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r24": {
+      "id": "r24",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r25": {
+      "id": "r25",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r26": {
+      "id": "r26",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    },
+    "r27": {
+      "id": "r27",
+      "title": "Семейный полулюкс",
+      "description": "Просторный семейный номер с отдельной гостиной и собственной террасой.",
+      "building": "Вилла-шале · Отдельный вход",
+      "guests": "4 гостя",
+      "maxGuests": 4,
+      "area": "52 м²",
+      "areaM2": 52,
+      "bed": "2 спальни",
+      "price": 8900,
+      "currency": "KGS",
+      "imageAlt": "Семейный полулюкс с отдельной гостиной",
+      "image": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+      "gallery": {
+        "main": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image1": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image2": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image3": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200",
+        "image4": "https://drive.google.com/thumbnail?id=1k3w4hmOrmMMW-3dNGLhVKQJF8DoAI-Wx&sz=w1200"
+      },
+      "amenities": [
+        "Мини-кухня",
+        "Просторная терраса",
+        "Smart TV"
+      ],
+      "type": "family",
+      "availableRooms": 1
+    }
+  }
+}

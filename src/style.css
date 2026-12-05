@@ -5,6 +5,8 @@
   --color-page: #f3f6fc;
   --color-ink: #172033;
   --color-muted: #64748b;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
 }
 
 * {
@@ -29,6 +31,7 @@ html {
 
 body {
   @apply overflow-x-hidden bg-page text-ink antialiased;
+  font-family: var(--font-sans);
   position: static !important;
   top: 0 !important;
 }
@@ -333,6 +336,276 @@ iframe.skiptranslate {
   @apply w-5 rounded-full bg-brand;
 }
 
+.room-info-gallery {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.room-info-main-swiper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: #e2e8f0;
+}
+
+.room-info-main-slide {
+  aspect-ratio: 1.45;
+}
+
+.room-info-main-slide img,
+.room-info-thumbnail-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-info-thumbnails {
+  width: 100%;
+}
+
+.room-info-thumbnail-slide {
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 0.625rem;
+  background: #e2e8f0;
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.room-info-thumbnails .swiper-slide-thumb-active {
+  border-color: #123a9e;
+  opacity: 1;
+}
+
+.room-info-thumbnail-slide:hover {
+  opacity: 1;
+}
+
+.room-info-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.room-info-fact,
+.room-info-panel {
+  min-width: 0;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.875rem;
+  background: white;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+}
+
+.room-info-fact {
+  display: flex;
+  min-height: 6rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+}
+
+.room-info-fact-icon,
+.room-info-highlight-icon {
+  display: inline-flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  background: #eff6ff;
+  color: #123a9e;
+  font-size: 0.875rem;
+}
+
+.room-info-fact strong {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.room-info-fact > span:last-child {
+  color: #64748b;
+  font-size: 0.625rem;
+}
+
+.room-info-panel {
+  padding: 1rem;
+}
+
+.room-info-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #172033;
+}
+
+.room-info-highlight {
+  display: flex;
+  gap: 0.625rem;
+  border-radius: 0.625rem;
+  background: #eff4ff;
+  padding: 0.75rem;
+}
+
+.room-info-amenities {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.room-info-amenities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: #475569;
+}
+
+.room-info-amenities li span {
+  color: #123a9e;
+}
+
+.room-info-amenity-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+.room-info-amenity-group h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #172033;
+}
+
+.room-info-amenity-group ul {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.room-info-amenity-group li,
+.room-info-policies dt,
+.room-info-policies dd {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: #475569;
+}
+
+.room-info-policies {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+  gap: 0.625rem 1rem;
+}
+
+.room-info-policies dt {
+  font-weight: 600;
+  color: #172033;
+}
+
+.room-info-booking {
+  position: sticky;
+  top: 1rem;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #123a9e;
+  border-radius: 0.875rem;
+  background: white;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 10%);
+}
+
+.room-info-booking-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.room-info-booking-price strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #172033;
+}
+
+.room-info-booking-price span,
+.room-info-rate-note {
+  font-size: 0.6875rem;
+  color: #64748b;
+}
+
+.room-info-rate-note {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.room-info-field {
+  display: block;
+}
+
+.room-info-field > span {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.room-info-field input,
+.room-info-field select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: white;
+  padding: 0.5rem 0.625rem;
+  color: #172033;
+  font-size: 0.75rem;
+}
+
+.room-info-field input:focus,
+.room-info-field select:focus {
+  border-color: #123a9e;
+  outline: 2px solid rgb(18 58 158 / 15%);
+}
+
+.room-info-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.75rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.room-info-total strong {
+  font-size: 1rem;
+  color: #172033;
+}
+
+.room-info-booking-help {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  border-radius: 0.5rem;
+  background: #eff6ff;
+  padding: 0.625rem;
+  color: #123a9e;
+}
+
+.room-info-booking-help p {
+  font-size: 0.625rem;
+  line-height: 1rem;
+  color: #475569;
+}
+
 @media (min-width: 48rem) {
   .container {
     @apply px-5;
@@ -352,6 +625,36 @@ iframe.skiptranslate {
 
   .card {
     @apply p-5;
+  }
+
+  .room-info-main-slide {
+    aspect-ratio: 2.15;
+  }
+
+  .room-info-thumbnail-slide {
+    aspect-ratio: 1.75;
+  }
+
+  .room-info-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .room-info-fact {
+    min-height: 6.5rem;
+    padding: 1rem;
+  }
+
+  .room-info-fact strong {
+    font-size: 0.875rem;
+  }
+
+  .room-info-panel {
+    padding: 1.25rem;
+  }
+
+  .room-info-amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -374,5 +677,19 @@ iframe.skiptranslate {
 
   .rooms-swiper .swiper-pagination {
     @apply hidden;
+  }
+
+  .room-info-booking {
+    padding: 1.25rem;
+  }
+
+  .room-info-amenity-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-info-thumbnail-slide {
+    transition: none;
   }
 }

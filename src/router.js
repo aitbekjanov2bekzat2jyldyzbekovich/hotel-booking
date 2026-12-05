@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "./views/HomeView.vue";
 import Login from "./views/Login.vue";
 import RoomsCatalog from "./views/RoomsCatalog.vue";
+import RoomInfo from "./views/RoomInfo.vue";
 import UserProfile from "./views/UserProfile.vue";
 import { useAuthStore } from "./authStore/index.js";
 import { showAppMessage } from "./utils/appMessage.js";
@@ -32,6 +33,11 @@ const router = createRouter({
       path: "/rooms",
       name: "rooms",
       component: RoomsCatalog,
+    },
+    {
+      path: "/rooms/:id",
+      name: "room-info",
+      component: RoomInfo,
     },
     {
       path: "/login",

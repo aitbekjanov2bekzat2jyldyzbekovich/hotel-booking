@@ -5,6 +5,10 @@ import AOS from "aos";
 import { useCurrency } from "../composables/useCurrency.js";
 import { getDataStore } from "../getDataStore.js";
 import { showAppMessage } from "../utils/appMessage.js";
+import {
+  getRoomImageUrl,
+  roomImageFallback,
+} from "../utils/roomImage.js";
 
 const { formatPrice } = useCurrency();
 const route = useRoute();
@@ -213,8 +217,10 @@ function normalizeRoom(id, data) {
     (data.availableRooms === undefined || availableRooms > 0);
   const image =
     typeof data.image === "string" && data.image.trim()
-      ? data.image.trim()
-      : "";
+      ? getRoomImageUrl(data.image)
+      : typeof data.gallery?.main === "string" && data.gallery.main.trim()
+        ? getRoomImageUrl(data.gallery.main)
+        : "";
 
   return {
     ...data,
@@ -232,7 +238,7 @@ function normalizeRoom(id, data) {
 
 async function loadRooms() {
   try {
-    const data = await getDataStore("app/rooms");
+    const data = await getDataStore("rooms");
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Список номеров в Firebase имеет неверный формат.");
     }
@@ -632,6 +638,7 @@ onMounted(() => {
                   :src="room.image"
                   :alt="room.imageAlt"
                   loading="lazy"
+                  @error="room.image = room.image === roomImageFallback ? '' : roomImageFallback"
                 />
                 <span
                   v-else
@@ -724,10 +731,10 @@ onMounted(() => {
                     </p>
                   </div>
                   <RouterLink
-                    to="/#booking"
+                    :to="{ name: 'room-info', params: { id: room.id } }"
                     class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
                   >
-                    Выбрать номер
+                    Подробнее
                   </RouterLink>
                 </div>
               </div>

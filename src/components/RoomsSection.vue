@@ -10,6 +10,10 @@ import "swiper/css/pagination";
 import { useCurrency } from "../composables/useCurrency.js";
 import { getDataStore } from "../getDataStore.js";
 import { showAppMessage } from "../utils/appMessage.js";
+import {
+  getRoomImageUrl,
+  roomImageFallback,
+} from "../utils/roomImage.js";
 
 const { formatPrice } = useCurrency();
 const rooms = ref([]);
@@ -57,9 +61,9 @@ function normalizeRoom(id, data) {
   const availableRooms = Number(data.availableRooms);
   const image =
     typeof data.image === "string" && data.image.trim()
-      ? data.image.trim()
+      ? getRoomImageUrl(data.image)
       : typeof data.gallery?.main === "string"
-        ? data.gallery.main.trim()
+        ? getRoomImageUrl(data.gallery.main)
         : "";
 
   return {
@@ -86,7 +90,7 @@ function normalizeRoom(id, data) {
 
 async function loadRooms() {
   try {
-    const data = await getDataStore("app/rooms");
+    const data = await getDataStore("rooms");
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Список номеров в Firebase имеет неверный формат.");
     }
@@ -223,6 +227,7 @@ const swiperBreakpoints = {
                   :src="room.image"
                   :alt="room.imageAlt"
                   loading="lazy"
+                  @error="room.image = room.image === roomImageFallback ? '' : roomImageFallback"
                 />
                 <span
                   v-else
@@ -278,12 +283,15 @@ const swiperBreakpoints = {
                     <span class="room-price-caption">Стоимость за 1 ночь</span>
                     <p class="room-price">{{ formatPrice(room.price) }}</p>
                   </div>
-                  <a class="room-book-link" href="#booking">
-                    Выбрать
+                  <RouterLink
+                    class="room-book-link"
+                    :to="{ name: 'room-info', params: { id: room.id } }"
+                  >
+                    Подробнее
                     <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="m4 6 4 4 4-4" />
+                      <path d="M3 8h10m-4-4 4 4-4 4" />
                     </svg>
-                  </a>
+                  </RouterLink>
                 </div>
               </div>
             </article>
