@@ -1,6 +1,9 @@
 {
   "app": {
-    "tell": "+996 555 555 555"
+    "tell": "+996 555 555 555",
+    "location": "Нарын, Кыргызстан",
+    "paymentQr": "https://lh3.googleusercontent.com/d/1ub70elnPam6nxH7qGDSiS-Oefmtxa5bw=w1000",
+    "bankAccount": " 7777 7777 7777 7777"
   },
   "rooms": {
     "r1": {
@@ -43,7 +46,9 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "standard"
+      "type": "standard",
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r2": {
       "id": "r2",
@@ -110,7 +115,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 2
     },
     "r3": {
       "id": "r3",
@@ -138,7 +144,9 @@
         "Просторная терраса",
         "Smart TV"
       ],
-      "type": "family"
+      "type": "family",
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r4": {
       "id": "r4",
@@ -181,7 +189,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r5": {
       "id": "r5",
@@ -224,7 +233,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r6": {
       "id": "r6",
@@ -267,7 +277,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r7": {
       "id": "r7",
@@ -310,7 +321,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r8": {
       "id": "r8",
@@ -353,7 +365,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r9": {
       "id": "r9",
@@ -396,7 +409,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r10": {
       "id": "r10",
@@ -439,7 +453,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r11": {
       "id": "r11",
@@ -482,7 +497,8 @@
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
       "type": "standard",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r12": {
       "id": "r12",
@@ -549,7 +565,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r13": {
       "id": "r13",
@@ -616,7 +633,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r14": {
       "id": "r14",
@@ -683,7 +701,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r15": {
       "id": "r15",
@@ -750,7 +769,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r16": {
       "id": "r16",
@@ -817,7 +837,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r17": {
       "id": "r17",
@@ -884,7 +905,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r18": {
       "id": "r18",
@@ -951,7 +973,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r19": {
       "id": "r19",
@@ -1018,7 +1041,8 @@
         "quietHours": "23:00–08:00",
         "cancellation": "Бесплатная отмена бронирования за 48 часов до заезда."
       },
-      "type": "deluxe"
+      "type": "deluxe",
+      "totalRooms": 1
     },
     "r20": {
       "id": "r20",
@@ -1047,7 +1071,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r21": {
       "id": "r21",
@@ -1076,7 +1101,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r22": {
       "id": "r22",
@@ -1105,7 +1131,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r23": {
       "id": "r23",
@@ -1134,7 +1161,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r24": {
       "id": "r24",
@@ -1163,7 +1191,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r25": {
       "id": "r25",
@@ -1192,7 +1221,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r26": {
       "id": "r26",
@@ -1221,7 +1251,8 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     },
     "r27": {
       "id": "r27",
@@ -1250,7 +1281,9 @@
         "Smart TV"
       ],
       "type": "family",
-      "availableRooms": 1
+      "availableRooms": 1,
+      "totalRooms": 1
     }
-  }
+  },
+  "booking": {}
 }

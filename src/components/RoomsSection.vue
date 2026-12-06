@@ -8,7 +8,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import { useCurrency } from "../composables/useCurrency.js";
-import { getDataStore } from "../getDataStore.js";
+import { subscribeToDataStore } from "../getDataStore.js";
 import { showAppMessage } from "../utils/appMessage.js";
 import {
   getRoomImageUrl,
@@ -22,6 +22,7 @@ const loadError = ref("");
 const sliderElement = ref(null);
 let sliderInstance = null;
 let sliderObserver = null;
+let roomsUnsubscribe = null;
 let sliderIsVisible = false;
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
@@ -58,7 +59,16 @@ function normalizeRoom(id, data) {
     throw new Error(`Данные номера "${id}" заполнены некорректно.`);
   }
 
-  const availableRooms = Number(data.availableRooms);
+  const availableRooms =
+    data.availableRooms === undefined
+      ? data.available === false
+        ? 0
+        : 1
+      : Number(data.availableRooms);
+  const totalRooms = Number.isFinite(Number(data.totalRooms))
+    ? Number(data.totalRooms)
+    : availableRooms;
+  const isBooked = data.booked === true || availableRooms <= 0;
   const image =
     typeof data.image === "string" && data.image.trim()
       ? getRoomImageUrl(data.image)
@@ -82,15 +92,22 @@ function normalizeRoom(id, data) {
     bed: data.bed || "",
     amenities,
     price,
+    isBooked,
+    availableRooms,
+    totalRooms,
+    bookedCount:
+      data.bookedCount === undefined
+        ? Math.max(0, totalRooms - availableRooms)
+        : Math.max(0, Number(data.bookedCount) || 0),
     isAvailable:
+      !isBooked &&
       data.available !== false &&
-      (data.availableRooms === undefined || availableRooms > 0),
+      availableRooms > 0,
   };
 }
 
-async function loadRooms() {
+async function applyRooms(data) {
   try {
-    const data = await getDataStore("rooms");
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Список номеров в Firebase имеет неверный формат.");
     }
@@ -101,6 +118,7 @@ async function loadRooms() {
     }
 
     rooms.value = entries.map(([id, room]) => normalizeRoom(id, room));
+    loadError.value = "";
   } catch (error) {
     loadError.value = error.message;
     showAppMessage(error.message, "error");
@@ -108,6 +126,24 @@ async function loadRooms() {
     isLoading.value = false;
     await nextTick();
     AOS.refreshHard();
+  }
+}
+
+function loadRooms() {
+  try {
+    roomsUnsubscribe = subscribeToDataStore(
+      "rooms",
+      (data) => void applyRooms(data),
+      (error) => {
+        loadError.value = error.message;
+        isLoading.value = false;
+        showAppMessage(error.message, "error");
+      },
+    );
+  } catch (error) {
+    loadError.value = error.message;
+    isLoading.value = false;
+    showAppMessage(error.message, "error");
   }
 }
 
@@ -147,6 +183,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  roomsUnsubscribe?.();
   sliderObserver?.disconnect();
   if (sliderInstance && !sliderInstance.destroyed) {
     sliderInstance.autoplay.stop();
@@ -240,7 +277,15 @@ const swiperBreakpoints = {
                   :class="{ 'room-status--unavailable': !room.isAvailable }"
                 >
                   <span aria-hidden="true"></span>
-                  {{ room.isAvailable ? "Свободен" : "Нет мест" }}
+                  {{
+                    room.isBooked
+                      ? "Забронирован"
+                      : room.bookedCount
+                        ? `Брони: ${room.bookedCount} · свободно: ${room.availableRooms}`
+                        : room.isAvailable
+                          ? "Свободен"
+                          : "Нет мест"
+                  }}
                 </span>
                 <span v-if="room.building" class="room-building">
                   {{ room.building }}

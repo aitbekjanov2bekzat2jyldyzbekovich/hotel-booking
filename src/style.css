@@ -590,22 +590,6 @@ iframe.skiptranslate {
   color: #172033;
 }
 
-.room-info-booking-help {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.875rem;
-  border-radius: 0.5rem;
-  background: #eff6ff;
-  padding: 0.625rem;
-  color: #123a9e;
-}
-
-.room-info-booking-help p {
-  font-size: 0.625rem;
-  line-height: 1rem;
-  color: #475569;
-}
-
 @media (min-width: 48rem) {
   .container {
     @apply px-5;

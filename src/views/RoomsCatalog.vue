@@ -1,9 +1,9 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import AOS from "aos";
 import { useCurrency } from "../composables/useCurrency.js";
-import { getDataStore } from "../getDataStore.js";
+import { subscribeToDataStore } from "../getDataStore.js";
 import { showAppMessage } from "../utils/appMessage.js";
 import {
   getRoomImageUrl,
@@ -18,6 +18,8 @@ const enableDesktopFilterAnimation = window
 const rooms = ref([]);
 const isLoading = ref(true);
 const loadError = ref("");
+let roomsUnsubscribe = null;
+let hasInitialRoomData = false;
 const filtersOpen = ref(false);
 const filterTouchStart = ref(null);
 const roomTypeBySearchCategory = new Map([
@@ -211,10 +213,20 @@ function normalizeRoom(id, data) {
   }
 
   const type = typeof data.type === "string" ? data.type : id.split("-")[0];
-  const availableRooms = Number(data.availableRooms);
+  const availableRooms =
+    data.availableRooms === undefined
+      ? data.available === false
+        ? 0
+        : 1
+      : Number(data.availableRooms);
+  const totalRooms = Number.isFinite(Number(data.totalRooms))
+    ? Number(data.totalRooms)
+    : availableRooms;
+  const isBooked = data.booked === true || availableRooms <= 0;
   const isAvailable =
+    !isBooked &&
     data.available !== false &&
-    (data.availableRooms === undefined || availableRooms > 0);
+    availableRooms > 0;
   const image =
     typeof data.image === "string" && data.image.trim()
       ? getRoomImageUrl(data.image)
@@ -231,14 +243,20 @@ function normalizeRoom(id, data) {
     amenities,
     image,
     imageAlt: data.imageAlt || data.title,
+    isBooked,
+    availableRooms,
+    totalRooms,
+    bookedCount:
+      data.bookedCount === undefined
+        ? Math.max(0, totalRooms - availableRooms)
+        : Math.max(0, Number(data.bookedCount) || 0),
     isAvailable,
     rating: Number.isFinite(Number(data.rating)) ? Number(data.rating) : 0,
   };
 }
 
-async function loadRooms() {
+function applyRooms(data) {
   try {
-    const data = await getDataStore("rooms");
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Список номеров в Firebase имеет неверный формат.");
     }
@@ -249,12 +267,34 @@ async function loadRooms() {
     }
 
     rooms.value = entries.map(([id, room]) => normalizeRoom(id, room));
-    priceRange.value = { ...priceBounds.value };
+    if (!hasInitialRoomData) {
+      priceRange.value = { ...priceBounds.value };
+      hasInitialRoomData = true;
+    }
+    loadError.value = "";
   } catch (error) {
     loadError.value = error.message;
     showAppMessage(error.message, "error");
   } finally {
     isLoading.value = false;
+  }
+}
+
+function loadRooms() {
+  try {
+    roomsUnsubscribe = subscribeToDataStore(
+      "rooms",
+      applyRooms,
+      (error) => {
+        loadError.value = error.message;
+        isLoading.value = false;
+        showAppMessage(error.message, "error");
+      },
+    );
+  } catch (error) {
+    loadError.value = error.message;
+    isLoading.value = false;
+    showAppMessage(error.message, "error");
   }
 }
 
@@ -288,6 +328,10 @@ function endFilterTouch(event) {
 onMounted(() => {
   AOS.refreshHard();
   loadRooms();
+});
+
+onBeforeUnmount(() => {
+  roomsUnsubscribe?.();
 });
 </script>
 
@@ -670,11 +714,15 @@ onMounted(() => {
                   >
                     <span aria-hidden="true">✓</span>
                     {{
-                      room.isAvailable
-                        ? room.availableRooms > 1
-                          ? `Доступно ${room.availableRooms} номера`
-                          : "Доступен для бронирования"
-                        : "Нет свободных номеров"
+                      room.isBooked
+                        ? "Забронирован"
+                        : room.bookedCount
+                          ? `Забронировано ${room.bookedCount} · осталось ${room.availableRooms}`
+                          : room.isAvailable
+                            ? room.availableRooms > 1
+                              ? `Доступно ${room.availableRooms} номера`
+                              : "Доступен для бронирования"
+                            : "Нет свободных номеров"
                     }}
                   </span>
                 </div>

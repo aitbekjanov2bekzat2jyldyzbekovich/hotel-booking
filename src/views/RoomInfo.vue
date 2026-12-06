@@ -1,13 +1,21 @@
 <script setup>
-import { computed, nextTick, ref, shallowRef, watch } from "vue";
-import { RouterLink, useRoute } from "vue-router";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  shallowRef,
+  watch,
+} from "vue";
+import { RouterLink, useRoute, useRouter } from "vue-router";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Thumbs } from "swiper/modules";
 import AOS from "aos";
 import "swiper/css";
+import PaymentBookingModal from "../components/PaymentBookingModal.vue";
+import { useAuthStore } from "../authStore/index.js";
 import { useCurrency } from "../composables/useCurrency.js";
-import { getDataStore } from "../getDataStore.js";
-import { getContactPhone } from "../utils/contactPhone.js";
+import { subscribeToDataStore } from "../getDataStore.js";
 import { showAppMessage } from "../utils/appMessage.js";
 import {
   getRoomImageUrl,
@@ -15,13 +23,15 @@ import {
 } from "../utils/roomImage.js";
 
 const route = useRoute();
+const router = useRouter();
+const authStore = useAuthStore();
 const { formatPrice } = useCurrency();
 const room = ref(null);
 const isLoading = ref(true);
 const loadError = ref("");
-const whatsappNumber = ref("");
-const contactError = ref("");
 const thumbnailsGallery = shallowRef(null);
+const paymentModalOpen = ref(false);
+let roomUnsubscribe = null;
 
 function toDateInputValue(date) {
   const year = date.getFullYear();
@@ -87,22 +97,6 @@ const amenityCategoryLabels = {
   bathroom: "Ванная комната",
   foodAndDrinks: "Еда и напитки",
 };
-const whatsappLink = computed(() => {
-  if (!room.value || !whatsappNumber.value || !nights.value) return "";
-
-  const message = [
-    "Здравствуйте! Хочу забронировать номер.",
-    `Номер: ${room.value.title}`,
-    `Заезд: ${formatDate(checkIn.value)}`,
-    `Выезд: ${formatDate(checkOut.value)}`,
-    `Гостей: ${guestCount.value}`,
-    `Ночей: ${nights.value}`,
-    `Стоимость: ${formatPrice(totalPrice.value)}`,
-  ].join("\n");
-
-  return `https://wa.me/${whatsappNumber.value}?text=${encodeURIComponent(message)}`;
-});
-
 function normalizeRoom(id, data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     throw new Error(`Данные номера "${id}" имеют неверный формат.`);
@@ -134,6 +128,16 @@ function normalizeRoom(id, data) {
   ]
     .filter((image) => typeof image === "string" && image.trim())
     .map(getRoomImageUrl);
+  const availableRooms =
+    data.availableRooms === undefined
+      ? data.available === false
+        ? 0
+        : 1
+      : Number(data.availableRooms);
+  const totalRooms = Number.isFinite(Number(data.totalRooms))
+    ? Number(data.totalRooms)
+    : availableRooms;
+  const isBooked = data.booked === true || availableRooms <= 0;
 
   return {
     ...data,
@@ -146,46 +150,63 @@ function normalizeRoom(id, data) {
       : [],
     galleryImages: images.length ? images : [roomImageFallback],
     rating: Number.isFinite(Number(data.rating)) ? Number(data.rating) : 0,
+    isBooked,
+    availableRooms,
+    totalRooms,
+    bookedCount:
+      data.bookedCount === undefined
+        ? Math.max(0, totalRooms - availableRooms)
+        : Math.max(0, Number(data.bookedCount) || 0),
     isAvailable:
+      !isBooked &&
       data.available !== false &&
-      (data.availableRooms === undefined || Number(data.availableRooms) > 0),
+      availableRooms > 0,
   };
 }
 
-async function loadRoom(id) {
-  isLoading.value = true;
-  room.value = null;
-  loadError.value = "";
-
+function applyRoomData(id, data) {
   try {
-    const data = await getDataStore("rooms");
     if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new Error("Список номеров в Firebase имеет неверный формат.");
-    }
-
-    if (!Object.prototype.hasOwnProperty.call(data, id)) {
       throw new Error("Такой номер не найден.");
     }
 
-    room.value = normalizeRoom(id, data[id]);
-    guestCount.value = Math.min(2, room.value.maxGuests);
+    const isInitialRoomData = !room.value;
+    room.value = normalizeRoom(id, data);
+    if (isInitialRoomData) {
+      guestCount.value = Math.min(2, room.value.maxGuests);
+    }
+    loadError.value = "";
   } catch (error) {
     loadError.value = error.message;
     showAppMessage(error.message, "error");
   } finally {
     isLoading.value = false;
-    await nextTick();
-    AOS.refreshHard();
+    void nextTick().then(() => AOS.refreshHard());
   }
 }
 
-async function loadWhatsappNumber() {
+function loadRoom(id) {
+  roomUnsubscribe?.();
+  isLoading.value = true;
+  room.value = null;
+  loadError.value = "";
+
   try {
-    const { whatsappNumber: number } = await getContactPhone();
-    whatsappNumber.value = number;
+    roomUnsubscribe = subscribeToDataStore(
+      `rooms/${id}`,
+      (data) => applyRoomData(id, data),
+      (error) => {
+        loadError.value = error.message;
+        showAppMessage(error.message, "error");
+        isLoading.value = false;
+        void nextTick().then(() => AOS.refreshHard());
+      },
+    );
   } catch (error) {
-    contactError.value = error.message;
+    loadError.value = error.message;
     showAppMessage(error.message, "error");
+    isLoading.value = false;
+    void nextTick().then(() => AOS.refreshHard());
   }
 }
 
@@ -193,14 +214,6 @@ function ensureCheckoutAfterCheckIn() {
   if (checkOut.value <= checkIn.value) {
     checkOut.value = checkOutMin.value;
   }
-}
-
-function formatDate(value) {
-  return new Intl.DateTimeFormat("ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(`${value}T00:00:00`));
 }
 
 function setThumbnailsGallery(swiper) {
@@ -211,13 +224,37 @@ function replaceBrokenImage(index) {
   if (room.value) room.value.galleryImages[index] = roomImageFallback;
 }
 
+async function openPaymentModal() {
+  if (!room.value?.isAvailable || nights.value <= 0) return;
+
+  try {
+    await authStore.initializeAuth();
+  } catch (error) {
+    showAppMessage(error.message, "error");
+    return;
+  }
+
+  if (!authStore.user) {
+    await router.push({
+      name: "login",
+      query: { redirect: route.fullPath },
+    });
+    return;
+  }
+
+  paymentModalOpen.value = true;
+}
+
 watch(
   () => route.params.id,
   (id) => loadRoom(String(id || "")),
   { immediate: true },
 );
 
-loadWhatsappNumber();
+onBeforeUnmount(() => {
+  roomUnsubscribe?.();
+});
+
 </script>
 
 <template>
@@ -262,7 +299,15 @@ loadWhatsappNumber();
         <header class="mb-4" data-aos="fade-down">
           <div class="mb-2 flex flex-wrap items-center gap-2">
             <span class="badge">
-              {{ room.isAvailable ? "Свободный номер" : "Нет свободных номеров" }}
+              {{
+                room.isBooked
+                  ? "Забронирован"
+                  : room.bookedCount
+                    ? `Брони: ${room.bookedCount} · доступно: ${room.availableRooms}`
+                    : room.isAvailable
+                      ? "Свободный номер"
+                      : "Нет свободных номеров"
+              }}
             </span>
             <span v-if="room.view" class="rounded-full bg-white px-3 py-1 text-[11px] text-slate-600 shadow-sm">
               Вид {{ room.view }}
@@ -514,37 +559,39 @@ loadWhatsappNumber();
             <p class="mb-3 text-[10px] leading-4 text-muted">
               Итоговая стоимость подтверждается при бронировании.
             </p>
-            <a
+            <button
+              type="button"
               class="btn-primary w-full !rounded-lg !text-xs"
-              :class="{ 'pointer-events-none opacity-50': !whatsappLink || !room.isAvailable }"
-              :href="whatsappLink || undefined"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-disabled="!whatsappLink || !room.isAvailable"
+              :disabled="!nights || !room.isAvailable"
+              @click="openPaymentModal"
             >
               <span aria-hidden="true">▣</span>
-              {{ room.isAvailable ? "Забронировать номер" : "Нет свободных номеров" }}
-            </a>
-            <p v-if="contactError" class="mt-2 text-xs leading-5 text-red-700" role="alert">
-              Не удалось загрузить контакт для бронирования.
-            </p>
+              {{
+                room.isBooked
+                  ? "Номер забронирован"
+                  : room.isAvailable
+                    ? "Забронировать номер"
+                    : "Нет свободных номеров"
+              }}
+            </button>
             <p class="mt-3 text-center text-[10px] text-muted">
               <template v-if="room.policies?.checkIn && room.policies?.checkOut">
                 Заезд с {{ room.policies.checkIn }} · выезд до {{ room.policies.checkOut }}
               </template>
-              <template v-else>
-                Без предоплаты · подтверждение через WhatsApp
-              </template>
+              <template v-else>Оплата и подтверждение бронирования онлайн</template>
             </p>
-            <div class="room-info-booking-help">
-              <span aria-hidden="true">ⓘ</span>
-              <p>
-                Напишите нам в WhatsApp — подтвердим наличие номера и детали проживания.
-              </p>
-            </div>
           </aside>
         </div>
       </template>
     </div>
+    <PaymentBookingModal
+      v-if="paymentModalOpen && room"
+      :room="room"
+      :check-in="checkIn"
+      :check-out="checkOut"
+      :guest-count="guestCount"
+      :total-price="totalPrice"
+      @close="paymentModalOpen = false"
+    />
   </main>
 </template>
